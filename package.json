@@ -3,7 +3,7 @@
   "version": "18.0.0-next.1",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve ontimize-web-ngx-map-quickstart",
+    "start": "ng serve ontimize-web-ngx-map-quickstart --port 4808",
     "build": "ng build ontimize-web-ngx-map && npm run build-styles && npm run copy-files",
     "build-prod": "ng build ontimize-web-ngx-map -c production && npm run build-styles && npm run copy-files",
     "build-styles": "scss-bundle -c scss-bundle-ontimize-map.json",
