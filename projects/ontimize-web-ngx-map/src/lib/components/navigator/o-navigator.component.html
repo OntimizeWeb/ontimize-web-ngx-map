@@ -7,7 +7,8 @@
     }
     @if (isSearchInputVisible) {
       <input id="place-input" class="on-map o-flex" type="text"
-        [placeholder]="getText('SEARCH_PLACEHOLDER')" [(ngModel)]="address" (blur)="onBlur()" (click)="onFocus()">
+        [placeholder]="getText('SEARCH_PLACEHOLDER')" [attr.aria-label]="getText('SEARCH_PLACEHOLDER')"
+        [(ngModel)]="address" (blur)="onBlur()" (click)="onFocus()">
     }
   </div>
 </div>
