@@ -1,6 +1,6 @@
 # OntimizeWebNgxMap
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.9.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.
 
 ## Code scaffolding
 
@@ -9,11 +9,11 @@ Run `ng generate component component-name --project ontimize-web-ngx-map` to gen
 
 ## Build
 
-Run `ng build ontimize-web-ngx-map` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` from the repository root to build the project. Besides `ng build ontimize-web-ngx-map`, it bundles `styles.scss` and copies the leaflet images and the theme file. The build artifacts will be stored in the `dist/` directory.
 
 ## Publishing
 
-After building your library with `ng build ontimize-web-ngx-map`, go to the dist folder `cd dist/ontimize-web-ngx-map` and run `npm publish`.
+After building your library with `npm run build`, go to the dist folder `cd dist` and run `npm publish`.
 
 ## Running unit tests
 

@@ -1,6 +1,6 @@
 # Migración Angular 15 → 18 — ontimize-web-ngx-map
 
-> Última actualización: 5 mayo 2026 (Fase 3 completa — standalone pendiente)
+> Última actualización: 22 diciembre 2026 (migración completa, pendiente de publicar `18.0.0`; no se publica `18.0.0-next.1`)
 
 ## Estado global
 
@@ -8,7 +8,7 @@
 |------|---------|---------|--------|
 | `migration/16.x.x` | 16.2 | `6a23638` | ✅ Completado |
 | `migration/17.x.x` | 17.3 | `c9f62c5` | ✅ Completado |
-| `migration/18.x.x` | 18.2 | `5649eba`…`f24ebd1` | ✅ Completado — standalone pendiente |
+| `migration/18.x.x` | 18.2 | `5649eba`…`16029a2` | ✅ Completado |
 
 ---
 
@@ -48,13 +48,13 @@
 ### Cambios
 
 #### 3.1 Dependencias
-- Angular `^18.2.0`, ng-packagr `^18.2.0`, TypeScript `~5.5.4`, zone.js `~0.15.0`
+- Angular `^18.2.0`, ng-packagr `^18.2.0`, TypeScript `~5.5.4`, zone.js `~0.14.10` (bajado desde `~0.15.0` en `3b77516`, `@angular/core` 18.2 pide 0.14)
 - `@angular/flex-layout` y `@ngbracket/ngx-layout` **eliminados**
-- `ontimize-web-ngx`: apunta a tgz local del framework
-- `projects/ontimize-web-ngx-map/package.json`: peer dep `ontimize-web-ngx ^18.0.0-next.0`
+- `ontimize-web-ngx`: `18.0.0-next.21`
+- `projects/ontimize-web-ngx-map/package.json`: peer dep `ontimize-web-ngx ^18.0.0-next.21`
 
 #### 3.2 Control flow migration
-11 templates migrados de `*ngIf`/`*ngFor` a `@if`/`@for`:
+8 templates migrados de `*ngIf`/`*ngFor` a `@if`/`@for`:
 - `o-map-layer-group.component.html`
 - `o-map-layer.component.html`
 - `o-map-workspace-layer.component.html`
@@ -72,10 +72,9 @@ Script `copyfiles` reemplazado por script Node.js para compatibilidad con Window
 
 ---
 
-## Pendiente
+## FASE 4: Standalone — commit `be03565`
 
-### Standalone migration
-Los **13 componentes** de la librería **no son standalone**. Están declarados en `OntimizeMapModule` con el patrón clásico NgModule. La migración a standalone es la siguiente fase:
+Los **13 componentes** de la librería son standalone:
 
 | Componente | Fichero |
 |-----------|---------|
@@ -93,7 +92,34 @@ Los **13 componentes** de la librería **no son standalone**. Están declarados 
 | `ONavigatorComponent` | `navigator/o-navigator.component.ts` |
 | `OToggleIconButtonComponent` | `toggle-icon-button/o-toggle-icon-button.component.ts` |
 
-`OntimizeMapModule` debe mantenerse para backwards compatibility exportando los componentes standalone.
+`OMapModule` se mantiene por compatibilidad: importa y exporta los componentes standalone.
+
+En `ad0772a` se añadió `compilationMode: partial` y se adaptó `o-map-theme` a Material 3.
+
+---
+
+## FASE 5: Quickstart en el monorepo
+
+- `e5309d3` — la quickstart pasa a ser el proyecto `ontimize-web-ngx-map-quickstart`
+- `69044c5` — cambios de la guía de migración aplicados a la quickstart
+- `eab01bc` — CSS e imágenes de leaflet y leaflet-draw
+- `16029a2` — los mapas recuperan su altura, que anulaba `.o-flex-grow`
+
+---
+
+## FASE 6: Ajustes posteriores
+
+- `93aeeb9` — `--mat-sys-primary` en lugar de `--o-primary-500`, eliminado del framework
+- `e1abaa1` — workflows para publicar la demo (`prepare-demo-release.yml`, `build-demo-release.yml` y `deploy-demo-image.yml`)
+- `a748844` — accesibilidad: capas del workspace y buscador del navigator
+
+---
+
+## Pendiente
+
+- Mergear `migration/18.x.x` en `18.x.x` (PR #174)
+- Publicar `18.0.0` (sin pasar por `18.0.0-next.1`)
+- Probar el despliegue de la demo, sin ejecutar todavía. Cuando esté publicada, cambiar a v18 el enlace de la demo del `README.md`
 
 ---
 
@@ -102,9 +128,9 @@ Los **13 componentes** de la librería **no son standalone**. Están declarados 
 ```bash
 cd c:/work/ontimize-web-ngx/18.x.x/ontimize-web-ngx-map
 
-# Build de la librería
-npx ng-packagr -p projects/ontimize-web-ngx-map/ng-package.json
+# Build de la librería: ng build + styles.scss (scss-bundle) + imágenes de leaflet + fichero del tema
+npm run build
 
-# Empaquetar
-cd dist/ontimize-web-ngx-map && npm pack
+# Empaquetar (ng-package.json genera la librería directamente en dist/)
+cd dist && npm pack
 ```

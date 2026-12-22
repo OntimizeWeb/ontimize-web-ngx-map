@@ -1,3 +1,44 @@
+## 18.0.0 (2026-12-23)
+> [!NOTE]
+> First stable release for **Angular 18**. This entry summarizes the changes since version `15.0.1`; the detail of the pre-release `18.0.0-next.0` is kept below.
+
+> [!IMPORTANT]
+> This version requires `ontimize-web-ngx` `18.0.0` or higher and contains breaking changes. Read the migration guide of the framework before updating from version 15:
+> 👉 [MIGRATION_GUIDE.md](https://github.com/OntimizeWeb/ontimize-web-ngx/blob/18.x.x/MIGRATION_GUIDE.md)
+
+### Features
+* **Angular 18**: Migration to Angular 18.2, Angular Material 18.2 and TypeScript 5.5 ([#172](https://github.com/OntimizeWeb/ontimize-web-ngx-map/pull/172), [#173](https://github.com/OntimizeWeb/ontimize-web-ngx-map/pull/173), [#174](https://github.com/OntimizeWeb/ontimize-web-ngx-map/pull/174))
+* **standalone**: All the map components are now standalone. `OMapModule` is still the entry point of the library: it registers the map services (`OMAP_PROVIDERS`), including the translations of the map. If you import the standalone components directly, add `OMAP_PROVIDERS` to the providers of the component or of the application.
+* **theming**: The `o-map-theme` mixin works with Material 3 themes: the colors of the components come from the CSS custom properties of the theme. The mixin is kept, so `@include o-map-theme($theme);` still works.
+* **layout**: The templates no longer use `@angular/flex-layout`. They use the `o-flex-*` CSS classes of `ontimize-web-ngx`.
+* **accessibility**:
+  * **o-map-workspace-layer**: The layer name is a button (`aria-pressed`), so the layer can be selected with the keyboard.
+  * **o-navigator**: The search input has an accessible name (`aria-label`).
+* **Quickstart**: The quickstart application is now part of this repository (`projects/ontimize-web-ngx-map-quickstart`), migrated to Angular 18.
+
+### Breaking Changes
+* **dependencies**: Angular 18.2, Node.js 20 or higher and `ontimize-web-ngx` 18.0.0 or higher are required.
+
+---
+
+## 18.0.0-next.0 (2026-05-06)
+> [!NOTE]
+> This version requires `ontimize-web-ngx` version `18.0.0-next.0` or higher.
+
+### Features
+* Migration to Angular 18.
+* Migration to Angular Material 18 (Material 3). The `o-map-theme` mixin works with Material 3 themes ([ad0772a](https://github.com/OntimizeWeb/ontimize-web-ngx-map/commit/ad0772a))
+* All components are standalone and can be imported directly. `OMapModule` is kept for applications based on modules ([be03565](https://github.com/OntimizeWeb/ontimize-web-ngx-map/commit/be03565))
+* Templates migrated to the Angular control flow syntax (`@if` / `@for`) ([5649eba](https://github.com/OntimizeWeb/ontimize-web-ngx-map/commit/5649eba))
+
+### BREAKING CHANGES
+* `@angular/flex-layout` is no longer used. The layout of the templates relies on the `o-flex-*` CSS classes of `ontimize-web-ngx` ([5649eba](https://github.com/OntimizeWeb/ontimize-web-ngx-map/commit/5649eba))
+
+### DEPENDENCY UPDATES
+* **Updated**: Angular, Angular Material and Angular CDK to `^18.2.0`
+* **Updated**: ontimize-web-ngx@18.0.0-next.0
+* **Removed**: `@angular/flex-layout`
+
 ## 15.0.1 (2024-11-12)
 ### Features
   * New injection token `O_GEOCODING_SERVICE` for allowing GeocodingService extension ([cb2cb16](https://github.com/OntimizeWeb/ontimize-web-ngx-map/commit/cb2cb16)) Closes [#155](https://github.com/OntimizeWeb/ontimize-web-ngx-map/issues/155)

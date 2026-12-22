@@ -1,6 +1,6 @@
 {
   "name": "ontimize-web-ngx-map",
-  "version": "18.0.0-next.1",
+  "version": "18.0.0-next.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve ontimize-web-ngx-map-quickstart --port 4808",
