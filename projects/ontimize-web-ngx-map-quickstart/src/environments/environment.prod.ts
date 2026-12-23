@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   versions: {
-    core: '15.7.1',
-    map: '15.0.1'
+    core: '18.0.0',
+    map: '18.0.0'
   }
 };

@@ -39,8 +39,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "FAILURE_MESSAGE=Your release version **is an SNAPSHOT and it needs to be fixed to make a release!**
-          The release version detected was: $RELEASE_VERSION" >> $GITHUB_ENV
+          {
+            echo "FAILURE_MESSAGE<<EOF"
+            echo "Your release version **is an SNAPSHOT and it needs to be fixed to make a release!**"
+            echo "The release version detected was: $RELEASE_VERSION"
+            echo "EOF"
+          } >> "$GITHUB_ENV"
           exit 1
 
       - name: npm install and npm run build-prod
