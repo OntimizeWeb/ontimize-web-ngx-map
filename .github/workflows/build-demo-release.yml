@@ -19,6 +19,7 @@ env:
   CI_USERNAME: ontimize-web
   DEVELOP_BRANCH: 18.x.x
   DEMO_PATH: projects/ontimize-web-ngx-map-quickstart
+  LIBRARY_PATH: projects/ontimize-web-ngx-map
   REPO_NAME: ${{ github.event.repository.name }}
 
 jobs:
@@ -92,6 +93,16 @@ jobs:
         run: |
           version=$(cat ./charts/$REPO_NAME/values.yaml | grep version: | awk '{print $2}')
           sed -i "s#$version#${{ env.DEVELOP_BRANCH }}#" ./charts/$REPO_NAME/values.yaml
+
+      - name: Keep library versions from develop branch
+        run: |
+          git fetch --no-tags origin ${{ env.DEVELOP_BRANCH }}
+          getVersion() { git show "origin/${{ env.DEVELOP_BRANCH }}:$1" | node -pe "JSON.parse(require('fs').readFileSync(0, 'utf8')).version"; }
+          rootVersion=$(getVersion package.json)
+          libraryVersion=$(getVersion ${{ env.LIBRARY_PATH }}/package.json)
+          npm version $rootVersion --no-git-tag-version --allow-same-version
+          cd ${{ env.LIBRARY_PATH }}
+          npm version $libraryVersion --no-git-tag-version --allow-same-version
 
       - name: Create sync branch
         run: |
